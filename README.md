@@ -80,12 +80,40 @@ The base image (`gvenzl/oracle-free:slim-faststart`) supports both `linux/amd64`
    - Select **Service name** (not SID): `FREEPDB1`
 3. Click **Test** (`Status: Success`), then **Connect**.
 
-> **Note:** Use **Service name** = `FREEPDB1` rather than **SID**, because `ora1` is created in the `FREEPDB1` pluggable database. To connect as `SYS`, use Username `sys`, Role `SYSDBA`, Password `oracle`, and Service name `FREEPDB1` (or `FREE` for the root container).
+> **Note:** Use **Service name** = `FREEPDB1` rather than **SID**, because `ora1` is created in the `FREEPDB1` pluggable database.
+
+#### Login as `SYS` (SQL Developer)
+
+1. Click **New Connection** (`+`).
+2. Fill in the fields:
+   - **Name**: `oracle-sys`
+   - **Username**: `sys`
+   - **Role**: `SYSDBA` *(required for `sys`)*
+   - **Password**: `oracle`
+   - **Connection Type**: `Basic`
+   - **Hostname**: `localhost`
+   - **Port**: `1521`
+   - Select **Service name** (not SID): `FREEPDB1` *(use `FREE` for the root container `CDB$ROOT`)*
+3. Click **Test** (`Status: Success`), then **Connect**.
 
 ### Connect with SQL*Plus (inside the container)
 
+As `ora1`:
+
 ```bash
 docker exec -it oracle-oscript-db sqlplus ora1/ora1@localhost:1521/FREEPDB1
+```
+
+As `SYS` (pluggable database `FREEPDB1`):
+
+```bash
+docker exec -it oracle-oscript-db sqlplus sys/oracle@localhost:1521/FREEPDB1 as sysdba
+```
+
+As `SYS` (root container `CDB$ROOT` via local OS authentication):
+
+```bash
+docker exec -it oracle-oscript-db sqlplus / as sysdba
 ```
 
 ## Schema Overview

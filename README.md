@@ -8,25 +8,53 @@ This project packages Oracle AI Database Free (`gvenzl/oracle-free:slim-faststar
 - `init-schema.sh` — Runs `OScript.sql` against `FREEPDB1` (`TWO_TASK=localhost:1521/FREEPDB1`) using `sqlplus` during container initialization.
 - `OScript.sql` — Creates role `ora`, user `ora1`, and the HR/sample schema tables and data.
 
-## Quick Start
+## Quick Start (macOS / Linux / Windows)
 
-### 1. Build the Docker Image
+The base image (`gvenzl/oracle-free:slim-faststart`) supports both `linux/amd64` and `linux/arm64`.
 
-```bash
-docker build -t oracle-oscript:latest .
-```
+### macOS (Apple Silicon / Intel) & Linux
 
-### 2. Run the Container
+1. Install Docker Desktop (macOS) or Docker Engine (Linux).
+2. Clone the repo and enter the directory:
+   ```bash
+   git clone https://github.com/pinchai/oracle_docker_macOS_M_series.git
+   cd oracle_docker_macOS_M_series
+   ```
+3. Build the Docker image:
+   ```bash
+   docker build -t oracle-oscript:latest .
+   ```
+4. Run the container:
+   ```bash
+   docker run -d --name oracle-oscript-db -p 1521:1521 oracle-oscript:latest
+   ```
+5. Watch initialization progress (wait until `DATABASE IS READY TO USE!`):
+   ```bash
+   docker logs -f oracle-oscript-db
+   ```
 
-```bash
-docker run -d --name oracle-oscript-db -p 1521:1521 oracle-oscript:latest
-```
+> **Linux note:** If your user is not in the `docker` group, prefix `docker` commands with `sudo`.
 
-Watch initialization progress (wait until `DATABASE IS READY TO USE!`):
+### Windows (PowerShell / WSL 2)
 
-```bash
-docker logs -f oracle-oscript-db
-```
+1. Install **Docker Desktop for Windows** with the **WSL 2** backend enabled (Linux containers mode, which is the default).
+2. Clone the repo with LF line endings preserved for shell scripts and enter the directory:
+   ```powershell
+   git clone -c core.autocrlf=false https://github.com/pinchai/oracle_docker_macOS_M_series.git
+   cd oracle_docker_macOS_M_series
+   ```
+3. Build the Docker image:
+   ```powershell
+   docker build -t oracle-oscript:latest .
+   ```
+4. Run the container:
+   ```powershell
+   docker run -d --name oracle-oscript-db -p 1521:1521 oracle-oscript:latest
+   ```
+5. Watch initialization progress (wait until `DATABASE IS READY TO USE!`):
+   ```powershell
+   docker logs -f oracle-oscript-db
+   ```
 
 ## Connection Details
 
